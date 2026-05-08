@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1054031304921",
+    "project_id": "cali-3cc62",
+    "storage_bucket": "cali-3cc62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1054031304921:android:4c3e2eb418183b49f146c8",
+        "android_client_info": {
+          "package_name": "com.example.cali"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCM8YW3eKc2eibNIktHCrH0GRx3Ry25ibM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

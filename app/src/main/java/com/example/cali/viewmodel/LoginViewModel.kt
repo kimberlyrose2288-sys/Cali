@@ -1,0 +1,43 @@
+package com.example.cali.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.cali.data.AuthRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+class LoginViewModel : ViewModel() {
+
+    private val _email = MutableStateFlow("")
+    val email: StateFlow<String> = _email
+
+    private val _password = MutableStateFlow("")
+    val password: StateFlow<String> = _password
+
+    private val _message = MutableStateFlow("")
+    val message: StateFlow<String> = _message
+
+    fun onEmailChange(value: String) {
+        _email.value = value
+    }
+
+    fun onPasswordChange(value: String) {
+        _password.value = value
+    }
+
+    fun login(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            val result = AuthRepository.login(
+                email.value,
+                password.value
+            )
+
+            if (result.isSuccess) {
+                onSuccess()
+            } else {
+                _message.value = result.exceptionOrNull()?.message ?: "Login failed"
+            }
+        }
+    }
+}
