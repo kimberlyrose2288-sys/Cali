@@ -1,5 +1,7 @@
 package com.example.cali.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,7 +34,9 @@ fun HomeScreen(
     navController: NavController,
     viewModel: HomeViewModel = viewModel()
 ) {
+    val context = LocalContext.current
     val courses by viewModel.courses.collectAsState()
+    val userName by viewModel.userName.collectAsState()
     
     val backgroundColor = Color(0xFFFFF8F0) // Cream
     val primaryColor = Color(0xFFF08C6A) // Soft Orange
@@ -57,7 +62,7 @@ fun HomeScreen(
                 ) {
                     Column {
                         Text(
-                            "Hello, Jhony",
+                            "Hello, $userName",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2D2D2D)
@@ -72,7 +77,382 @@ fun HomeScreen(
                         modifier = Modifier
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(surfaceColor),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            .background(surfaceColor)
+                            .clickable { navController.navigate("notifications") },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(Icons.Default.Notifications, contentDescription = null, tint = primaryColor)
@@ -110,6 +490,7 @@ fun HomeScreen(
                                     .fillMaxWidth()
                                     .height(44.dp)
                                     .background(Color.White, RoundedCornerShape(12.dp))
+                                    .clickable { navController.navigate("search") }
                                     .padding(horizontal = 12.dp),
                                 contentAlignment = Alignment.CenterStart
                             ) {
@@ -137,7 +518,7 @@ fun HomeScreen(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
-                    val categories = listOf("Coding", "Design", "Development", "Business")
+                    val categories = listOf("Coding", "Design", "Development", "Business", "Marketing")
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 24.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -182,7 +563,14 @@ fun HomeScreen(
                         Card(
                             modifier = Modifier
                                 .width(180.dp)
-                                .clickable { navController.navigate("details/${course.id}") },
+                                .clickable {
+                                    if (course.isEnrolled) {
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(course.url))
+                                        context.startActivity(intent)
+                                    } else {
+                                        navController.navigate("details/${course.id}")
+                                    }
+                                },
                             shape = RoundedCornerShape(20.dp),
                             colors = CardDefaults.cardColors(containerColor = surfaceColor),
                             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -211,9 +599,9 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("50 Minute", fontSize = 10.sp, color = Color.Gray)
+                                    Text(course.duration, fontSize = 10.sp, color = Color.Gray)
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("24 User", fontSize = 10.sp, color = Color.Gray)
+                                    Text(course.category, fontSize = 10.sp, color = Color.Gray)
                                 }
                             }
                         }

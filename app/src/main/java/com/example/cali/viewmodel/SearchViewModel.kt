@@ -11,11 +11,16 @@ class SearchViewModel : ViewModel() {
     private val _query = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _query
 
+    private val _selectedCategory = MutableStateFlow("All")
+    val selectedCategory: StateFlow<String> = _selectedCategory
+
     val courses = CourseRepository.courses
 
-    val filteredCourses: StateFlow<List<Course>> = combine(_query, courses) { q, list ->
-        if (q.isEmpty()) list
-        else list.filter { it.title.contains(q, true) }
+    val filteredCourses: StateFlow<List<Course>> = combine(_query, _selectedCategory, courses) { q, cat, list ->
+        list.filter { 
+            (q.isEmpty() || it.title.contains(q, true)) && 
+            (cat == "All" || it.category == cat)
+        }
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -24,5 +29,9 @@ class SearchViewModel : ViewModel() {
 
     fun onSearchChange(value: String) {
         _query.value = value
+    }
+
+    fun onCategoryChange(category: String) {
+        _selectedCategory.value = category
     }
 }

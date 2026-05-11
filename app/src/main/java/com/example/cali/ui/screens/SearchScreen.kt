@@ -1,6 +1,9 @@
 package com.example.cali.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -14,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,8 +31,10 @@ fun SearchScreen(
     navController: NavController,
     viewModel: SearchViewModel = viewModel()
 ) {
+    val context = LocalContext.current
     val courses by viewModel.filteredCourses.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
+    val selectedCategory by viewModel.selectedCategory.collectAsState()
 
     val backgroundColor = Color(0xFFFFF8F0) // Cream
     val primaryColor = Color(0xFFF08C6A) // Soft Orange
@@ -84,15 +90,15 @@ fun SearchScreen(
             }
 
             // Categories
-            val categories = listOf("Coding", "Design", "Development", "Marketing")
+            val categories = listOf("All", "Coding", "Design", "Development", "Marketing")
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 24.dp, vertical = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(categories) { category ->
                     FilterChip(
-                        selected = category == "Coding",
-                        onClick = {},
+                        selected = category == selectedCategory,
+                        onClick = { viewModel.onCategoryChange(category) },
                         label = { Text(category) },
                         shape = RoundedCornerShape(12.dp),
                         colors = FilterChipDefaults.filterChipColors(
@@ -113,7 +119,16 @@ fun SearchScreen(
             ) {
                 items(courses) { course ->
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                if (course.isEnrolled) {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(course.url))
+                                    context.startActivity(intent)
+                                } else {
+                                    navController.navigate("details/${course.id}")
+                                }
+                            },
                         shape = RoundedCornerShape(20.dp),
                         colors = CardDefaults.cardColors(containerColor = surfaceColor)
                     ) {
@@ -132,9 +147,9 @@ fun SearchScreen(
                                 Text("Author by ${course.instructor}", color = Color.Gray, fontSize = 14.sp)
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Row {
-                                    Text("4.5/5 Views", fontSize = 10.sp, color = Color.Gray)
+                                    Text(course.duration, fontSize = 10.sp, color = Color.Gray)
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("50% Progress", fontSize = 10.sp, color = Color.Gray)
+                                    Text(course.category, fontSize = 10.sp, color = Color.Gray)
                                 }
                             }
                         }

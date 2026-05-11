@@ -24,6 +24,7 @@ fun SignUpScreen(
     navController: NavController,
     viewModel: SignUpViewModel = viewModel()
 ) {
+    val name by viewModel.name.collectAsState()
     val email by viewModel.email.collectAsState()
     val password by viewModel.password.collectAsState()
     val message by viewModel.message.collectAsState()
@@ -69,6 +70,14 @@ fun SignUpScreen(
             )
 
             Spacer(modifier = Modifier.weight(1f))
+
+            AuthTextField(
+                value = name,
+                onValueChange = viewModel::onNameChange,
+                label = "Name"
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             AuthTextField(
                 value = email,

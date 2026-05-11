@@ -55,5 +55,10 @@ fun NavGraph() {
         composable("profile") {
             ProfileScreen(navController)
         }
+
+
+        composable("notifications") {
+            NotificationsScreen(navController)
+        }
     }
 }
